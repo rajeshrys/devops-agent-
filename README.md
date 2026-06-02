@@ -1,55 +1,78 @@
+<div align="center">
+
 # 🚀 DevOps Agent
 
-A **self-hosted CI/CD pipeline automation system** built from scratch with Python. It automates the entire software delivery lifecycle — from receiving a webhook trigger to cloning, building, testing, containerizing, and deploying applications via Docker.
+**A self-hosted CI/CD pipeline automation system built from scratch with Python**
 
-> Built to demonstrate real-world DevOps engineering: queue-worker architecture, fault recovery, live monitoring, and container orchestration.
+[![Python](https://img.shields.io/badge/Python-3.10+-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://python.org)
+[![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com)
+[![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)](https://docker.com)
+[![SQLite](https://img.shields.io/badge/SQLite-003B57?style=for-the-badge&logo=sqlite&logoColor=white)](https://sqlite.org)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](LICENSE)
+
+*Automates the entire software delivery lifecycle — clone, build, test, containerize, and deploy*
+
+---
+
+</div>
+
+## 📋 Overview
+
+DevOps Agent is an intelligent automation system that handles the complete CI/CD workflow. When triggered via webhook or manual input, it automatically:
+
+- Clones the target repository
+- Detects the project type (Node.js / Python)
+- Installs dependencies with fault recovery
+- Runs tests
+- Builds Docker images
+- Deploys containers
+
+> Built to demonstrate real-world DevOps engineering: **queue-worker architecture**, **fault recovery**, **live monitoring**, and **container orchestration**.
 
 ---
 
 ## 🏗️ Architecture
 
 ```
-┌─────────────────────────────────────────────────────────────────┐
-│                        DevOps Agent                             │
-│                                                                 │
-│  ┌──────────┐    ┌──────────┐    ┌──────────┐    ┌──────────┐  │
-│  │ Webhook  │───▶│  Queue   │───▶│  Worker  │───▶│  Docker  │  │
-│  │ Trigger  │    │ (JSON)   │    │ (Polls)  │    │ Deploy   │  │
-│  └──────────┘    └──────────┘    └──────────┘    └──────────┘  │
-│       │                               │                         │
-│       ▼                               ▼                         │
-│  ┌──────────┐                  ┌──────────────┐                │
-│  │Dashboard │                  │  Pipeline    │                │
-│  │  (Live)  │◀─────────────────│  Execution   │                │
-│  └──────────┘                  │              │                │
-│                                │ 1. Clone     │                │
-│                                │ 2. Install   │                │
-│                                │ 3. Test      │                │
-│                                │ 4. Build     │                │
-│                                │ 5. Docker    │                │
-│                                │ 6. Deploy    │                │
-│                                └──────────────┘                │
-└─────────────────────────────────────────────────────────────────┘
+┌─────────────────────────────────────────────────────────┐
+│                     DevOps Agent                        │
+│                                                         │
+│  ┌──────────┐  ┌──────────┐  ┌──────────┐  ┌────────┐  │
+│  │ Webhook  │─▶│  Queue   │─▶│  Worker  │─▶│ Docker │  │
+│  │ Trigger  │  │  (JSON)  │  │  (Polls) │  │ Deploy │  │
+│  └──────────┘  └──────────┘  └──────────┘  └────────┘  │
+│       │                           │                     │
+│       ▼                           ▼                     │
+│  ┌──────────┐            ┌──────────────┐               │
+│  │Dashboard │◀───────────│   Pipeline   │               │
+│  │  (Live)  │            │  Execution   │               │
+│  └──────────┘            │              │               │
+│                          │  1. Clone    │               │
+│                          │  2. Install  │               │
+│                          │  3. Test     │               │
+│                          │  4. Build    │               │
+│                          │  5. Docker   │               │
+│                          │  6. Deploy   │               │
+│                          └──────────────┘               │
+└─────────────────────────────────────────────────────────┘
 ```
 
 ---
 
 ## ✨ Features
 
-| Feature | Description |
-|---------|-------------|
-| 🔗 **Webhook Receiver** | Accepts GitHub webhook payloads to auto-trigger pipelines |
-| 📋 **Queue-Worker System** | Decoupled job queue with filesystem-based persistence |
-| 🔄 **Multi-Step Pipeline** | Clone → Install → Test → Build → Docker Build → Deploy |
-| 🐳 **Docker Deployment** | Automatically builds images and runs containers |
-| 📊 **Live Dashboard** | Real-time pipeline monitoring with status, logs, and stats |
-| 📝 **Live Logs** | Stream pipeline execution logs via WebSocket |
-| 🔁 **Pipeline Re-run** | One-click re-run for any pipeline from the dashboard |
-| 🛡️ **Fault Recovery** | Auto-retry with clean install, force install, and rollback |
-| 🕐 **Pipeline History** | SQLite-backed history with filterable records |
-| 🔍 **Project Auto-Detection** | Detects Node.js vs Python projects automatically |
-| 📧 **Email Notifications** | Optional email alerts on pipeline completion |
-| ⚙️ **Custom Pipelines** | Supports `pipeline.yml` for custom step definitions |
+- 🔗 **Webhook Receiver** — Accepts GitHub webhook payloads to auto-trigger pipelines
+- 📋 **Queue-Worker System** — Decoupled job queue with filesystem-based persistence
+- 🔄 **Multi-Step Pipeline** — Clone → Install → Test → Build → Docker Build → Deploy
+- 🐳 **Docker Deployment** — Automatically builds images and runs containers
+- 📊 **Live Dashboard** — Real-time pipeline monitoring with status, logs, and stats
+- 📝 **Live Logs** — Stream pipeline execution logs via WebSocket
+- 🔁 **Pipeline Re-run** — One-click re-run for any pipeline from the dashboard
+- 🛡️ **Fault Recovery** — Auto-retry with clean install, force install, and rollback
+- 🕐 **Pipeline History** — SQLite-backed history with filterable records
+- 🔍 **Project Auto-Detection** — Detects Node.js vs Python projects automatically
+- 📧 **Email Notifications** — Optional email alerts on pipeline completion
+- ⚙️ **Custom Pipelines** — Supports `pipeline.yml` for custom step definitions
 
 ---
 
@@ -57,49 +80,46 @@ A **self-hosted CI/CD pipeline automation system** built from scratch with Pytho
 
 ```
 devops-agent/
+├── main.py                 # FastAPI server (all routes & API endpoints)
+├── server.py               # Lightweight server (webhook trigger only)
+├── worker.py               # Background worker (polls queue & runs pipelines)
+├── database.py             # SQLite database setup & operations
+├── notify.py               # Email notification service
+├── requirements.txt        # Python dependencies
+├── .env.example            # Environment variables template
+├── .gitignore              # Git ignore rules
+├── LICENSE                 # MIT License
+├── README.md               # This file
 │
-├── main.py                  # FastAPI server — all routes & API endpoints
-├── server.py                # Alternate lightweight server (webhook trigger only)
-├── worker.py                # Background worker — polls queue & runs pipelines
-├── database.py              # SQLite database setup & operations
-├── notify.py                # Email notification service
-├── requirements.txt         # Python dependencies
-├── .env.example             # Environment variables template
-├── .gitignore               # Git ignore rules
-├── LICENSE                  # MIT License
-├── README.md                # You are here
-│
-├── pipeline/                # Pipeline execution engine
+├── pipeline/               # Pipeline execution engine
 │   ├── __init__.py
-│   ├── pipeline.py          # Main pipeline orchestrator (7-step execution)
-│   ├── steps.py             # Command runner & project type detection
-│   └── recovery.py          # Fault recovery (clean install, rollback)
+│   ├── pipeline.py         # Main pipeline orchestrator (7-step execution)
+│   ├── steps.py            # Command runner & project type detection
+│   └── recovery.py         # Fault recovery (clean install, rollback)
 │
-├── utils/                   # Utility modules
-│   └── logger.py            # In-memory log buffer
+├── utils/                  # Utility modules
+│   └── logger.py           # In-memory log buffer
 │
-├── templates/               # Frontend templates
-│   ├── dashboard.html       # Full command center UI
-│   └── webhook.html         # Pipeline trigger interface
+├── templates/              # Frontend templates
+│   ├── dashboard.html      # Full command center UI
+│   └── webhook.html        # Pipeline trigger interface
 │
-├── logs/                    # Pipeline execution logs (gitignored)
-├── queue/                   # Pending pipeline jobs (gitignored)
-├── repos/                   # Cloned repositories (gitignored)
-└── status/                  # Pipeline status files (gitignored)
+├── logs/                   # Pipeline execution logs (gitignored)
+├── queue/                  # Pending pipeline jobs (gitignored)
+├── repos/                  # Cloned repositories (gitignored)
+└── status/                 # Pipeline status files (gitignored)
 ```
 
 ---
 
 ## 🛠️ Tech Stack
 
-| Layer | Technology |
-|-------|-----------|
-| **Backend** | Python, FastAPI, Uvicorn |
-| **Frontend** | HTML, CSS, JavaScript (vanilla) |
-| **Database** | SQLite |
-| **Containerization** | Docker |
-| **Template Engine** | Jinja2 |
-| **Real-time** | WebSocket |
+- **Backend:** Python, FastAPI, Uvicorn
+- **Frontend:** HTML, CSS, JavaScript (vanilla)
+- **Database:** SQLite
+- **Containerization:** Docker
+- **Template Engine:** Jinja2
+- **Real-time:** WebSocket
 
 ---
 
@@ -122,8 +142,8 @@ cd devops-agent-
 
 ```bash
 python -m venv venv
-source venv/bin/activate     # Linux/Mac
-# venv\Scripts\activate      # Windows
+source venv/bin/activate       # Linux/Mac
+# venv\Scripts\activate        # Windows
 ```
 
 ### 3. Install dependencies
@@ -159,16 +179,14 @@ python worker.py
 
 ### 8. Open the dashboard
 
-```
-http://localhost:8000/dashboard
-```
+Visit: [http://localhost:8000/dashboard](http://localhost:8000/dashboard)
 
 ---
 
 ## 📡 API Endpoints
 
 | Method | Endpoint | Description |
-|--------|----------|-------------|
+|:------:|:---------|:------------|
 | `GET` | `/` | Health check |
 | `GET` | `/dashboard` | Pipeline command center |
 | `GET` | `/webhook` | Pipeline trigger UI |
@@ -188,17 +206,17 @@ http://localhost:8000/dashboard
 ## 🔄 Pipeline Execution Flow
 
 ```
-1. TRIGGER        → Webhook received or manual trigger via UI
-2. QUEUE           → Job written to queue/ directory as JSON
-3. WORKER PICKUP   → Worker detects new job file
-4. CLONE           → Git clone repository
-5. DETECT TYPE     → Auto-detect Node.js or Python
-6. INSTALL         → npm install / pip install
-7. TEST            → pytest / npm test
-8. BUILD           → npm run build (if applicable)
-9. DOCKER BUILD    → Build Docker image from Dockerfile
-10. DEPLOY         → Remove old container, run new one
-11. STATUS UPDATE  → Write SUCCESS/FAILED to status file + DB
+ 1. TRIGGER        →  Webhook received or manual trigger via UI
+ 2. QUEUE          →  Job written to queue/ directory as JSON
+ 3. WORKER PICKUP  →  Worker detects new job file
+ 4. CLONE          →  Git clone repository
+ 5. DETECT TYPE    →  Auto-detect Node.js or Python
+ 6. INSTALL        →  npm install / pip install
+ 7. TEST           →  pytest / npm test
+ 8. BUILD          →  npm run build (if applicable)
+ 9. DOCKER BUILD   →  Build Docker image from Dockerfile
+10. DEPLOY         →  Remove old container, run new one
+11. STATUS UPDATE  →  Write SUCCESS/FAILED to status file + DB
 ```
 
 ### Custom Pipelines
@@ -209,8 +227,10 @@ Add a `pipeline.yml` to your repository root:
 steps:
   - name: Lint
     run: npm run lint
+
   - name: Test
     run: npm test
+
   - name: Build
     run: npm run build
     allow_failure: false
@@ -223,11 +243,11 @@ steps:
 The system includes automatic fault recovery:
 
 | Recovery Step | When Triggered |
-|--------------|----------------|
-| **Clean Install** | Dependency install fails → removes `node_modules`/`venv`, retries |
+|:-------------|:---------------|
+| **Clean Install** | Dependency install fails → removes `node_modules`/`venv`, retries fresh |
 | **Force Install** | Clean install fails → uses `--legacy-peer-deps` or `--no-deps` |
-| **Clone Retry** | Git clone fails → removes partial clone, retries |
-| **Rollback** | Pipeline fails → removes generated folders to clean up |
+| **Clone Retry** | Git clone fails → removes partial clone directory, retries |
+| **Rollback** | Pipeline fails → removes generated folders to clean state |
 
 ---
 
@@ -240,16 +260,16 @@ The dashboard provides a real-time command center with:
 - **Live Logs** — Click any pipeline to stream its execution logs
 - **Container Monitor** — View all running Docker containers
 - **Pipeline History** — SQLite-backed historical records
-- **Auto-Refresh** — Dashboard refreshes every 10 seconds
+- **Auto-Refresh** — Dashboard updates every 10 seconds
 
 ---
 
 ## 🤝 Contributing
 
 1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/new-feature`)
-3. Commit your changes (`git commit -m "Add new feature"`)
-4. Push to the branch (`git push origin feature/new-feature`)
+2. Create a feature branch: `git checkout -b feature/new-feature`
+3. Commit your changes: `git commit -m "Add new feature"`
+4. Push to the branch: `git push origin feature/new-feature`
 5. Open a Pull Request
 
 ---
@@ -260,10 +280,12 @@ This project is licensed under the MIT License — see the [LICENSE](LICENSE) fi
 
 ---
 
-## 👤 Author
+<div align="center">
+
+### 👤 Author
 
 **Rajesh** — [GitHub](https://github.com/rajeshrys)
 
----
+⭐ *If you found this project useful, please consider giving it a star!*
 
-> ⭐ If you found this project useful, please consider giving it a star!
+</div>
