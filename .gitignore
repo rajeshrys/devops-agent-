@@ -1,0 +1,50 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Virtual Environment
+venv/
+.env/
+
+# Logs
+logs/
+*.log
+
+# Queue + Runtime
+queue/
+status/
+repos/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Docker
+*.tar
+
+# Database
+*.db
+
+# Environment Variables
+.env
+
+# Pytest
+.pytest_cache/
+.ruff_cache/
+
+# Node
+node_modules/
+
+# Ngrok
+ngrok*
+*.zip
+
+# Misc
+*.bak
+*.tmp

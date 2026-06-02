@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Webhook Dashboard</title>
+<style>
+    body{ margin:0; background:#0b0f17; color:white; font-family:Arial, sans-serif; }
+    .container{ width:90%; max-width:900px; margin:auto; padding:30px; }
+    h1{ margin-bottom:20px; }
+    .card{ background:#111827; border:1px solid #1f2937; border-radius:10px; padding:20px; margin-bottom:20px; }
+    input{ width:100%; padding:12px; margin-bottom:15px; border:none; border-radius:6px; background:#0f172a; color:white; box-sizing:border-box; }
+    button{ background:#3b82f6; color:white; border:none; padding:12px 18px; border-radius:6px; cursor:pointer; font-weight:bold; }
+    button:hover{ background:#2563eb; }
+    button:disabled{ background:#6b7280; cursor:not-allowed; }
+    .box{ background:black; padding:15px; border-radius:8px; margin-top:15px; white-space:pre-wrap; overflow:auto; max-height:400px; font-family:monospace; }
+    .success{ color:#22c55e; }
+    .error{ color:#ef4444; }
+    .loading{ color:#facc15; }
+    .spinner{ display:inline-block; width:16px; height:16px; border:2px solid #facc15; border-top:2px solid transparent; border-radius:50%; animation:spin 0.8s linear infinite; margin-right:8px; vertical-align:middle; }
+    @keyframes spin{ to{ transform:rotate(360deg); } }
+</style>
+</head>
+<body>
+<div class="container">
+    <h1>Webhook Dashboard</h1>
+    <div class="card">
+        <h2>Trigger Pipeline</h2>
+        <input type="text" id="repoUrl" placeholder="Enter GitHub Repo URL (e.g. https://github.com/user/repo.git)" />
+        <button id="triggerBtn" onclick="triggerPipeline()">Trigger Pipeline</button>
+        <p id="status"></p>
+    </div>
+    <div class="card">
+        <h2>Pipeline Response</h2>
+        <div class="box" id="responseBox">No response yet</div>
+    </div>
+</div>
+<script>
+async function triggerPipeline(){
+    const repoUrl = document.getElementById("repoUrl").value.trim();
+    const status = document.getElementById("status");
+    const responseBox = document.getElementById("responseBox");
+    const triggerBtn = document.getElementById("triggerBtn");
+
+    if(!repoUrl){
+        status.innerHTML = '<span class="error">Please enter a repo URL</span>';
+        return;
+    }
+
+    triggerBtn.disabled = true;
+    status.innerHTML = '<span class="loading"><span class="spinner"></span>Queuing pipeline...</span>';
+    responseBox.textContent = "Waiting for response...";
+
+    try{
+        const res = await fetch(`/run-pipeline?repo_url=${encodeURIComponent(repoUrl)}`, { method:"POST" });
+        const data = await res.json();
+
+        responseBox.textContent = JSON.stringify(data, null, 2);
+
+        if(data && data.success === true){
+            status.innerHTML = '<span class="success">✓ Pipeline queued successfully! Redirecting to dashboard...</span>';
+            setTimeout(() => { window.location.href = '/dashboard'; }, 2000);
+        } else {
+            status.innerHTML = '<span class="error">Pipeline queuing failed</span>';
+        }
+    } catch(error){
+        console.error("Fetch error:", error);
+        status.innerHTML = '<span class="error">Network error: could not reach server</span>';
+        responseBox.textContent = "Error: " + error.message;
+    } finally{
+        triggerBtn.disabled = false;
+    }
+}
+</script>
+</body>
+</html>
